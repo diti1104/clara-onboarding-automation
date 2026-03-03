@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Clara Automation Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f4f6f9;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .metric {
+      font-size: 18px;
+      margin: 8px 0;
+    }
+
+    .account {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      cursor: pointer;
+    }
+
+    .account:hover {
+      background: #eef2ff;
+    }
+
+    .diff {
+      margin-top: 15px;
+      background: #111;
+      color: #0f0;
+      padding: 15px;
+      border-radius: 6px;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Clara Onboarding Automation Dashboard</h1>
+
+<div class="card" id="summaryCard">
+  <h2>Summary Metrics</h2>
+  <div id="summaryContent">Loading...</div>
+</div>
+
+<div class="card">
+  <h2>Accounts</h2>
+  <div id="accountsList">Loading...</div>
+</div>
+
+<div class="card">
+  <h2>Diff Viewer</h2>
+  <div id="diffViewer">Click an account to view changes.</div>
+</div>
+
+<script>
+async function loadSummary() {
+  const response = await fetch("../outputs/summary.json");
+  const data = await response.json();
+
+  document.getElementById("summaryContent").innerHTML = `
+    <div class="metric">Total Accounts: ${data.total_accounts}</div>
+    <div class="metric">Accounts Modified: ${data.accounts_modified}</div>
+    <div class="metric">Total Changes: ${data.total_changes}</div>
+    <div class="metric">Avg Changes per Account: ${data.average_changes_per_account}</div>
+    <div class="metric">Last Run: ${data.last_run}</div>
+  `;
+}
+
+async function loadAccounts() {
+  const response = await fetch("../outputs/summary.json");
+  const summary = await response.json();
+
+  const list = document.getElementById("accountsList");
+  list.innerHTML = "";
+
+  for (let i = 1; i <= summary.total_accounts; i++) {
+    const accountId = "account_00" + i;
+
+    const div = document.createElement("div");
+    div.className = "account";
+    div.innerText = accountId;
+    div.onclick = () => loadDiff(accountId);
+
+    list.appendChild(div);
+  }
+}
+
+async function loadDiff(accountId) {
+  try {
+    const response = await fetch(`../outputs/accounts/${accountId}/diff-report.json`);
+    const diff = await response.json();
+
+    document.getElementById("diffViewer").innerHTML = `
+      <div class="diff">
+Account: ${diff.account}
+Total Changes: ${diff.total_changes}
+
+Changed Fields:
+${diff.changed_fields.join("\n")}
+      </div>
+    `;
+  } catch (err) {
+    document.getElementById("diffViewer").innerHTML = "No diff found.";
+  }
+}
+
+loadSummary();
+loadAccounts();
+</script>
+
+</body>
+</html>
