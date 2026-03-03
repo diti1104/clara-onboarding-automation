@@ -1,130 +1,150 @@
-Clara Onboarding Automation Engine
+# Clara Onboarding Automation Engine
 
-A zero-cost, version-controlled AI agent provisioning pipeline that automatically:
+## 1. Overview
 
-Extracts structured configuration from demo transcripts
+Clara Onboarding Automation Engine is a zero-cost, version-controlled AI agent provisioning pipeline that automatically:
 
-Applies onboarding updates
+1. Extracts structured configuration from demo transcripts  
+2. Applies onboarding updates  
+3. Generates production-ready AI agent specifications  
+4. Tracks changes between versions (v1 → v2)  
+5. Produces structured diff reports  
 
-Generates production-ready AI agent specifications
+---
 
-Tracks changes between versions (v1 → v2)
-
-Produces structured diff reports
-
-🎯 Problem Statement
+## 2. Problem Statement
 
 AI agent configurations are often manually created from demo and onboarding calls, leading to:
 
-Inconsistent configurations
-
-No version tracking
-
-No structured change visibility
-
-High manual effort
+1. Inconsistent configurations  
+2. No version tracking  
+3. No structured change visibility  
+4. High manual effort  
 
 This system automates version-controlled AI agent provisioning with structured diff tracking.
 
-🚀 Architecture Overview
+---
 
-dataset
-→ extractor.js → v1 memo
-→ agentGenerator.js → v1 agent
+## 3. Architecture Overview
 
-onboarding
-→ onboardingUpdate.js → v2 memo
-→ agentGeneratorV2.js → v2 agent
+### 3.1 Demo Flow
 
-pipeline.js → Orchestrates full system
-diffGenerator.js → Compares v1 vs v2
+dataset  
+→ extractor.js → v1 memo  
+→ agentGenerator.js → v1 agent  
 
+### 3.2 Onboarding Flow
 
-🛠 Tech Stack
+onboarding  
+→ onboardingUpdate.js → v2 memo  
+→ agentGeneratorV2.js → v2 agent  
 
-Node.js
+### 3.3 Orchestration
 
-JavaScript (ES6)
+1. pipeline.js → Orchestrates full system  
+2. diffGenerator.js → Compares v1 vs v2  
 
-File-system based storage
+---
 
-JSON schema validation
+## 4. Tech Stack
 
-Modular pipeline architecture
+1. Node.js  
+2. JavaScript (ES6)  
+3. File-system based storage  
+4. JSON schema validation  
+5. Modular pipeline architecture  
+6. Zero-cost tooling (no paid APIs or LLM usage)  
 
-Zero-cost tooling (no paid APIs or LLM usage)
+---
 
-📂 Project Structure
+## 5. Project Structure
 
 clara-onboarding-automation/
-│
-├── dataset/
-│   ├── demo/
-│   └── onboarding/
-│
-├── outputs/
-│   └── accounts/
-│       └── account_001/
-│           ├── v1/
-│           ├── v2/
-│           ├── changes.json
-│           └── diff-report.json
-│
-├── scripts/
-│   ├── extractor.js
-│   ├── agentGenerator.js
-│   ├── onboardingUpdate.js
-│   ├── agentGeneratorV2.js
-│   ├── diffGenerator.js
-│   ├── logger.js
-│   ├── validator.js
-│   └── pipeline.js
-│
-├── workflows/
-│   └── node-orchestrator.md
-│
-└── README.md
 
+├── dataset/  
+│   ├── demo/  
+│   └── onboarding/  
 
-⚙️ How It Works
-Step 1 — Extract v1 Memo
+├── outputs/  
+│   └── accounts/  
+│       └── account_001/  
+│           ├── v1/  
+│           ├── v2/  
+│           ├── changes.json  
+│           └── diff-report.json  
 
-Parses demo transcripts and generates structured memo.json files.
-Only explicitly mentioned data is captured. No hallucinations.
+├── scripts/  
+│   ├── extractor.js  
+│   ├── agentGenerator.js  
+│   ├── onboardingUpdate.js  
+│   ├── agentGeneratorV2.js  
+│   ├── diffGenerator.js  
+│   ├── logger.js  
+│   ├── validator.js  
+│   └── pipeline.js  
 
-Step 2 — Generate v1 Agent
+├── workflows/  
+│   └── node-orchestrator.md  
 
-Builds AI agent system prompt based strictly on demo-derived data.
+└── dashboard/  
+    └── index.html  
 
-Step 3 — Apply Onboarding Updates
+---
 
-Processes onboarding instructions and upgrades memo to v2 while preserving unrelated fields.
+## 6. How It Works
 
-Step 4 — Generate v2 Agent
+### Step 1 — Extract v1 Memo
 
-Creates updated agent specification reflecting confirmed operational rules.
+1. Parses demo transcripts  
+2. Generates structured memo.json files  
+3. Captures only explicitly mentioned data  
+4. Avoids hallucination  
 
-Step 5 — Generate Diff Report
+### Step 2 — Generate v1 Agent
 
-Automatically compares v1 vs v2 memo and lists changed fields.
+1. Builds AI agent system prompt  
+2. Based strictly on demo-derived data  
 
-▶️ Run Full Pipeline
+### Step 3 — Apply Onboarding Updates
+
+1. Processes onboarding instructions  
+2. Upgrades memo to v2  
+3. Preserves unrelated fields  
+4. Applies patch-based updates  
+
+### Step 4 — Generate v2 Agent
+
+1. Regenerates agent specification  
+2. Reflects confirmed operational rules  
+
+### Step 5 — Generate Diff Report
+
+1. Recursively compares v1 vs v2  
+2. Outputs changed fields  
+3. Stores structured diff-report.json  
+4. Updates summary metrics  
+
+---
+
+## 7. Run Full Pipeline
+
+Run from project root:
+
 node scripts/pipeline.js
 
 The pipeline:
 
-Processes all demo files
+1. Processes all demo files  
+2. Applies onboarding updates  
+3. Regenerates agents  
+4. Produces diff reports  
+5. Logs execution time per step  
+6. Generates summary.json  
 
-Applies onboarding updates
+---
 
-Regenerates agents
+## 8. Example Diff Output
 
-Produces diff reports
-
-Logs execution time per step
-
-
-📊 Example Diff Output
 {
   "account": "account_001",
   "total_changes": 3,
@@ -135,168 +155,145 @@ Logs execution time per step
   ]
 }
 
-🔊 Retell Setup (Free Tier Compatible)
+---
+
+## 9. Retell Setup (Free Tier Compatible)
 
 This project generates a Retell Agent Draft Spec JSON.
 
-Because Retell may restrict API-based agent creation on the free tier, this system uses a manual import method.
+Because Retell may restrict API-based agent creation on the free tier, a manual import method is used.
 
-Manual Import Steps
+### Manual Import Steps
 
-Create a Retell account (free tier).
+1. Create a Retell account (free tier).  
+2. Click “Create Agent”.  
+3. Open:
 
-Click “Create Agent”.
+   outputs/accounts/<account_id>/v1/agent_spec.json  
+   OR  
+   outputs/accounts/<account_id>/v2/agent_spec.json  
 
-Open:🔊 Retell Setup (Free Tier Compatible)
+4. Copy the system_prompt section.  
+5. Paste into the Retell agent configuration.  
+6. Configure:
+   - Voice style  
+   - Business hours  
+   - Transfer rules  
+   - Timeout settings  
+7. Save.  
 
-This project generates a Retell Agent Draft Spec JSON.
+No API keys required.  
+No paid plan required.  
+Fully zero-cost compliant.
 
-Because Retell may restrict API-based agent creation on the free tier, this system uses a manual import method.
+---
 
-Manual Import Steps
-
-Create a Retell account (free tier).
-
-Click “Create Agent”.
-
-Open:🔊 Retell Setup (Free Tier Compatible)
-
-This project generates a Retell Agent Draft Spec JSON.
-
-Because Retell may restrict API-based agent creation on the free tier, this system uses a manual import method.
-
-Manual Import Steps
-
-Create a Retell account (free tier).
-
-Click “Create Agent”.
-
-Open:
-outputs/accounts/<account_id>/v1/agent_spec.json
-OR
-outputs/accounts/<account_id>/v2/agent_spec.json
-
-Copy the system_prompt section.
-
-Paste it into the Retell agent configuration.
-
-Configure:
-
-Voice style
-
-Business hours
-
-Transfer rules
-
-Timeout settings
-
-Save.
-
-No API keys required.
-No paid plan required.
-Fully zero-cost compliant
-
-
-
-💰 Zero-Cost Compliance
+## 10. Zero-Cost Compliance
 
 This system:
 
-Uses no paid APIs
+1. Uses no paid APIs  
+2. Uses no paid LLM calls  
+3. Uses rule-based extraction  
+4. Runs entirely locally  
+5. Requires no subscriptions  
+6. Fully complies with zero-spend constraint  
 
-Uses no paid LLM calls
+---
 
-Uses rule-based extraction
-
-Runs entirely locally
-
-Requires no subscriptions
-
-Fully compliant with the zero-spend constraint.
-
-🔁 Reproducibility
+## 11. Reproducibility
 
 To reproduce:
 
-Clone the repository
+1. Clone the repository  
+2. Install Node.js  
+3. Place demo transcripts in dataset/demo  
+4. Place onboarding transcripts in dataset/onboarding  
+5. Run:
 
-Install Node.js
-
-Place demo transcripts in dataset/demo
-
-Place onboarding transcripts in dataset/onboarding
-
-Run:
-node scripts/pipeline.js
+   node scripts/pipeline.js  
 
 Outputs are generated under:
+
 outputs/accounts/
 
+System properties:
 
-The system is:
+1. Batch-capable  
+2. Idempotent  
+3. Folder-driven  
+4. Version-preserving  
+5. Fully logged  
 
-Batch-capable
+---
 
-Idempotent
+## 12. Key Features
 
-Folder-driven
+1. Version-controlled configuration (v1 → v2)  
+2. Explicit separation of demo assumptions and onboarding confirmations  
+3. Structured change tracking  
+4. Recursive diff engine  
+5. Clean prompt hygiene (business hours + after-hours flows)  
+6. Modular architecture  
+7. No hardcoded account logic  
+8. Safe handling of missing data  
+9. No hallucinated configuration  
 
-Version-preserving
+---
 
-Fully logged
+## 13. Engineering Design Decisions
 
-🧠 Key Features
-
-Version-controlled configuration (v1 → v2)
-
-Explicit separation of demo assumptions and onboarding confirmations
-
-Structured change tracking
-
-Recursive diff engine
-
-Clean prompt hygiene (business hours + after-hours flows)
-
-Modular architecture
-
-No hardcoded account logic
-
-Safe handling of missing data
-
-No hallucinated configuration
-
-🏗 Engineering Design Decisions
-
-Folder-driven account discovery
-
-Immutable v1 preservation
-
-Patch-based onboarding updates
-
-Recursive object comparison
-
-Failure-safe pipeline execution
-
-Clean modular script separation
+1. Folder-driven account discovery  
+2. Immutable v1 preservation  
+3. Patch-based onboarding updates  
+4. Recursive object comparison  
+5. Failure-safe pipeline execution  
+6. Clean modular script separation  
 
 This pipeline behaves like a small internal automation product rather than a one-off script.
 
-🔮 Future Improvements
+---
 
-CLI flags (run specific account)
+## 14. Dashboard (Bonus Feature)
 
-Environment-based configuration
+This project includes a lightweight web-based dashboard for:
 
-Dashboard for diff visualization
+1. Viewing batch summary metrics  
+2. Browsing processed accounts  
+3. Visualizing v1 → v2 changes  
+4. Inspecting structured diff reports  
 
-Containerized deployment
+### Run Dashboard
 
-Multi-version support (v3, v4…)
+npx serve .
 
-Summary metrics dashboard
+Open in browser:
 
-👩‍💻 Author
+http://localhost:3000/dashboard/index.html
 
-Srishti Raj
-B.Tech Computer Science
+Dashboard provides:
+
+1. Summary metrics  
+2. Clickable account list  
+3. Visual diff viewer  
+4. Structured field change display  
+5. Zero backend (static JSON-driven UI)  
+
+---
+
+## 15. Future Improvements
+
+1. CLI flags (run specific account)  
+2. Environment-based configuration  
+3. Enhanced diff visualization  
+4. Containerized deployment  
+5. Multi-version support (v3, v4…)  
+6. Advanced metrics dashboard  
+
+---
+
+## 16. Author
+
+Srishti Raj  
+B.Tech Computer Science  
 Vellore Institute of Technology
