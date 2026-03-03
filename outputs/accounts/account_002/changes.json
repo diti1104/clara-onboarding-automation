@@ -1,0 +1,23 @@
+[
+  {
+    "field": "business_hours.timezone",
+    "old_value": "",
+    "new_value": "Central Time"
+  },
+  {
+    "field": "emergency_routing_rules.order",
+    "old_value": [],
+    "new_value": [
+      "Phone tree"
+    ]
+  },
+  {
+    "field": "call_transfer_rules.timeout_seconds",
+    "old_value": 60,
+    "new_value": 45
+  },
+  {
+    "field": "integration_constraints",
+    "new_value": "Never create sprinkler jobs in ServiceTrade"
+  }
+]

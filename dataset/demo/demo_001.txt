@@ -1,0 +1,5 @@
+Hi, this is John from ABC Fire Services.
+We operate Monday through Friday from 8 AM to 5 PM.
+We handle sprinkler systems, fire alarms, and extinguisher inspections.
+Emergency means active sprinkler leak or fire alarm going off.
+After hours, emergency calls should transfer to the on-call technician.

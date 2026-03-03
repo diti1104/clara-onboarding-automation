@@ -1,0 +1,4 @@
+Timezone is Central Time.
+Transfer timeout should be 45 seconds.
+All emergency calls go to phone tree.
+Never create sprinkler jobs in ServiceTrade.
