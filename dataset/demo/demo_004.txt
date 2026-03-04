@@ -1,0 +1,2 @@
+Customer support calls should be answered between 9am and 5pm.
+If a customer requests technical support, route the call to the technical support team.

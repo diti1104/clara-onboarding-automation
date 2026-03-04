@@ -1,0 +1,2 @@
+Customer service calls should be answered during business hours.
+If the user asks for billing support, transfer to the billing team.

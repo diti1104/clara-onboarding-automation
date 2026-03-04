@@ -1,0 +1,2 @@
+Business hours confirmed as 9am to 6pm EST.
+Billing calls should transfer after 20 seconds.

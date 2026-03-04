@@ -1,0 +1,2 @@
+Sales transfers should occur after 25 seconds.
+After-hours calls should go to voicemail.
