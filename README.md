@@ -57,41 +57,50 @@ onboarding
 
 ---
 
-## 5. Project Structure
+## 5. Dataset
 
-clara-onboarding-automation/
-
-├── dataset/  
-│   ├── demo/  
-│   └── onboarding/  
-
-├── outputs/  
-│   └── accounts/  
-│       └── account_001/  
-│           ├── v1/  
-│           ├── v2/  
-│           ├── changes.json  
-│           └── diff-report.json  
-
-├── scripts/  
-│   ├── extractor.js  
-│   ├── agentGenerator.js  
-│   ├── onboardingUpdate.js  
-│   ├── agentGeneratorV2.js  
-│   ├── diffGenerator.js  
-│   ├── logger.js  
-│   ├── validator.js  
-│   └── pipeline.js  
-
-├── workflows/  
-│   └── node-orchestrator.md  
-
-└── dashboard/  
-    └── index.html  
+The dataset contains example demo and onboarding transcripts simulating real client onboarding conversations.  
+These transcripts represent configuration discussions used to generate structured AI agent specifications and track configuration updates between versions.
 
 ---
 
-## 6. How It Works
+## 6. Project Structure
+
+```
+clara-onboarding-automation/
+
+├── dataset/
+│   ├── demo/
+│   └── onboarding/
+
+├── outputs/
+│   └── accounts/
+│       └── account_001/
+│           ├── v1/
+│           ├── v2/
+│           ├── changes.json
+│           └── diff-report.json
+
+├── scripts/
+│   ├── extractor.js
+│   ├── agentGenerator.js
+│   ├── onboardingUpdate.js
+│   ├── agentGeneratorV2.js
+│   ├── diffGenerator.js
+│   ├── logger.js
+│   ├── validator.js
+│   └── pipeline.js
+
+├── workflows/
+│   └── node-orchestrator.md
+
+└── dashboard/
+    └── index.html
+```
+
+---
+
+## 7. How It Works
 
 ### Step 1 — Extract v1 Memo
 
@@ -126,11 +135,13 @@ clara-onboarding-automation/
 
 ---
 
-## 7. Run Full Pipeline
+## 8. Run Full Pipeline
 
 Run from project root:
 
+```
 node scripts/pipeline.js
+```
 
 The pipeline:
 
@@ -143,8 +154,9 @@ The pipeline:
 
 ---
 
-## 8. Example Diff Output
+## 9. Example Diff Output
 
+```json
 {
   "account": "account_001",
   "total_changes": 3,
@@ -154,10 +166,11 @@ The pipeline:
     "integration_constraints"
   ]
 }
+```
 
 ---
 
-## 9. Retell Setup (Free Tier Compatible)
+## 10. Retell Setup (Free Tier Compatible)
 
 This project generates a Retell Agent Draft Spec JSON.
 
@@ -165,22 +178,26 @@ Because Retell may restrict API-based agent creation on the free tier, a manual 
 
 ### Manual Import Steps
 
-1. Create a Retell account (free tier).  
-2. Click “Create Agent”.  
+1. Create a Retell account (free tier)  
+2. Click “Create Agent”  
 3. Open:
 
-   outputs/accounts/<account_id>/v1/agent_spec.json  
-   OR  
-   outputs/accounts/<account_id>/v2/agent_spec.json  
+```
+outputs/accounts/<account_id>/v1/agent_spec.json
+OR
+outputs/accounts/<account_id>/v2/agent_spec.json
+```
 
-4. Copy the system_prompt section.  
-5. Paste into the Retell agent configuration.  
+4. Copy the **system_prompt** section  
+5. Paste into the Retell agent configuration  
 6. Configure:
-   - Voice style  
-   - Business hours  
-   - Transfer rules  
-   - Timeout settings  
-7. Save.  
+
+- Voice style  
+- Business hours  
+- Transfer rules  
+- Timeout settings  
+
+7. Save  
 
 No API keys required.  
 No paid plan required.  
@@ -188,7 +205,7 @@ Fully zero-cost compliant.
 
 ---
 
-## 10. Zero-Cost Compliance
+## 11. Zero-Cost Compliance
 
 This system:
 
@@ -201,7 +218,7 @@ This system:
 
 ---
 
-## 11. Reproducibility
+## 12. Reproducibility
 
 To reproduce:
 
@@ -211,11 +228,15 @@ To reproduce:
 4. Place onboarding transcripts in dataset/onboarding  
 5. Run:
 
-   node scripts/pipeline.js  
+```
+node scripts/pipeline.js
+```
 
 Outputs are generated under:
 
+```
 outputs/accounts/
+```
 
 System properties:
 
@@ -227,7 +248,7 @@ System properties:
 
 ---
 
-## 12. Key Features
+## 13. Key Features
 
 1. Version-controlled configuration (v1 → v2)  
 2. Explicit separation of demo assumptions and onboarding confirmations  
@@ -241,7 +262,7 @@ System properties:
 
 ---
 
-## 13. Engineering Design Decisions
+## 14. Engineering Design Decisions
 
 1. Folder-driven account discovery  
 2. Immutable v1 preservation  
@@ -254,7 +275,7 @@ This pipeline behaves like a small internal automation product rather than a one
 
 ---
 
-## 14. Dashboard (Bonus Feature)
+## 15. Dashboard (Bonus Feature)
 
 This project includes a lightweight web-based dashboard for:
 
@@ -265,11 +286,15 @@ This project includes a lightweight web-based dashboard for:
 
 ### Run Dashboard
 
+```
 npx serve .
+```
 
 Open in browser:
 
+```
 http://localhost:3000/dashboard/index.html
+```
 
 Dashboard provides:
 
@@ -277,11 +302,23 @@ Dashboard provides:
 2. Clickable account list  
 3. Visual diff viewer  
 4. Structured field change display  
-5. Zero backend (static JSON-driven UI)  
+5. Zero backend (static JSON-driven UI)
 
 ---
 
-## 15. Future Improvements
+## 16. Dashboard Preview
+
+### Summary Metrics
+![Dashboard Summary](dashboard1.png)
+
+### Accounts List
+![Dashboard Accounts](dashboard2.png)
+
+The dashboard enables quick inspection of configuration evolution across accounts and provides visibility into system outputs.
+
+---
+
+## 17. Future Improvements
 
 1. CLI flags (run specific account)  
 2. Environment-based configuration  
@@ -292,7 +329,7 @@ Dashboard provides:
 
 ---
 
-## 16. Author
+## 18. Author
 
 Srishti Raj  
 B.Tech Computer Science  
