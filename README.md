@@ -318,7 +318,26 @@ The dashboard enables quick inspection of configuration evolution across account
 
 ---
 
-## 17. Future Improvements
+---
+
+## 17. Project Demo Video
+
+Loom demonstration of the Clara Onboarding Automation Engine:
+
+https://drive.google.com/file/d/15sYUBubxgu3BmFjuh0d8QeCg0dvZESHQ/view?usp=sharing
+
+The video demonstrates:
+
+1. Project structure overview  
+2. Dataset used for demo and onboarding transcripts  
+3. Running the full automation pipeline  
+4. Generated v1 and v2 agent configurations  
+5. Structured diff report generation  
+6. Dashboard preview for inspecting outputs  
+
+---
+
+## 18. Future Improvements
 
 1. CLI flags (run specific account)  
 2. Environment-based configuration  
@@ -329,7 +348,8 @@ The dashboard enables quick inspection of configuration evolution across account
 
 ---
 
-## 18. Author
+
+## 19. Author
 
 Srishti Raj  
 B.Tech Computer Science  
